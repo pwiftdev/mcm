@@ -1,0 +1,80 @@
+@font-face{font-family:Hand;src:url(assets/hand.woff2) format("woff2")}
+:root{--g:#54d492;--c:#19c8eb;--l:#2df014;--o:#fa9a06;--y:#eefa0a;--k:#000}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html{overflow-x:hidden}
+body{background:#fff;color:var(--k);font:22px/1.35 Hand,"Comic Sans MS",cursive;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.ribbon{background:var(--y);text-align:center;font-size:18px;padding:4px 10px;border-bottom:4px solid var(--k)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1120px;margin:0 auto;padding:14px 22px}
+.brand{display:flex;align-items:center;gap:10px;font-size:34px}
+.brand .logo{width:64px;height:64px}
+.links{display:flex;gap:26px}
+.links a:hover{text-decoration:underline wavy var(--g) 3px}
+/* scribbled boxes: the wobble sits on a pseudo element so text stays sharp */
+.btn,.box{position:relative;isolation:isolate;border:0}
+.btn::before,.box::before{content:"";position:absolute;inset:0;z-index:-1;border:6px solid var(--k);background:var(--fill,#fff);border-radius:18px 26px 14px 30px/26px 14px 30px 16px;filter:url(#wob)}
+.btn{--fill:var(--o);display:inline-block;font:28px Hand,"Comic Sans MS",cursive;color:var(--k);padding:10px 20px;cursor:pointer;background:none;transition:transform .1s}
+.btn:hover{transform:rotate(-2deg) scale(1.04)}
+.btn.white{--fill:#fff;cursor:default}
+.btn.small{font-size:22px;padding:6px 20px}
+.hero{max-width:1120px;margin:0 auto;padding:10px 22px 40px;display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:20px}
+.hero h1 img{width:min(420px,100%);margin:4px 0}
+.big{font-size:34px;margin:14px 0}
+mark{background:linear-gradient(transparent 52%,var(--g) 52% 90%,transparent 90%);color:inherit}
+.row{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px;align-items:center}
+.center{justify-content:center}
+.marquee{background:var(--g);border-block:6px solid var(--k);overflow:hidden;white-space:nowrap;transform:rotate(-1.2deg) scale(1.02)}
+.marquee div{display:inline-block;font-size:32px;padding:6px 0;animation:run 22s linear infinite}
+@keyframes run{to{transform:translateX(-50%)}}
+section{max-width:1120px;margin:0 auto;padding:70px 22px 0;scroll-margin-top:10px}
+h2.lettering{display:flex;justify-content:center;margin-bottom:26px}
+.lettering svg{max-width:100%;height:auto;overflow:visible}
+.sub{text-align:center;margin:-10px 0 20px}
+.cards{display:grid;gap:34px}
+.three{grid-template-columns:repeat(3,1fr)}
+.cards article{padding:26px 24px;text-align:center}
+.cards article:nth-child(odd){transform:rotate(-1.4deg)}
+.cards article:nth-child(even){transform:rotate(1.2deg)}
+.cards h3{font-size:32px}
+.cards .ico{height:104px;width:104px;margin:0 auto 4px}
+.cards .num{width:60px;height:60px;margin:0 auto 8px}
+.dead p,.dead h3,.cards .dead .ico,.dead .ico{opacity:.5}
+.cards .stamp{position:absolute;top:30%;left:50%;width:190px;transform:translateX(-50%) rotate(-13deg)}
+.webbox{padding:10px}
+#net{width:100%;height:auto;display:block;min-height:320px}
+.node{cursor:pointer}
+.node:hover circle{fill:var(--y)}
+.edge{fill:none;stroke:var(--k);stroke-width:3.5;stroke-linecap:round}
+.spark{fill:none;stroke:var(--g);stroke-width:7;stroke-linecap:round;stroke-dasharray:10 190;animation:flow 2.6s linear infinite}
+@keyframes flow{from{stroke-dashoffset:200}to{stroke-dashoffset:0}}
+.pop{position:absolute;right:18px;top:18px;padding:16px 22px;max-width:270px}
+.count{font-size:30px}
+#hall .box{padding:18px 22px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:25px}
+th,td{padding:10px 8px;border-bottom:3px solid var(--k)}
+tr:last-child td{border:0}
+th{color:#0a8f52}
+.quest{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.quest h2.lettering{justify-content:flex-start;margin-bottom:6px}
+.joinimg{display:inline-block;margin-top:10px;width:300px;transition:transform .1s}
+.joinimg:hover{transform:rotate(-3deg) scale(1.05)}
+footer{margin-top:70px;border-top:6px solid var(--k);padding:26px 22px 40px;text-align:center;font-size:18px}
+footer p{max-width:760px;margin:0 auto 8px}
+img.in{display:inline-block;width:1.25em;height:1.25em;vertical-align:-.3em;margin-right:6px}
+.marquee img{display:inline-block;width:34px;height:34px;vertical-align:-6px;margin:0 8px}
+.medal{width:46px;height:46px}
+@media(max-width:800px){
+  body{font-size:20px}
+  .links{display:none}
+  .hero,.three,.quest{grid-template-columns:1fr}
+  .herowiz{order:-1}
+  .big{font-size:28px}
+  .pop{position:sticky;left:0;right:auto;top:auto;margin:10px 0;max-width:260px}
+  #net{min-height:0;width:175%}
+  .webbox{overflow-x:auto}
+  th:nth-child(3),td:nth-child(3){display:none}
+  table{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){.marquee div,.spark{animation:none}}
