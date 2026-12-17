@@ -74,3 +74,9 @@ img.in{display:inline-block;width:1.25em;height:1.25em;vertical-align:-.3em;marg
 #capop .fine{font-size:17px;margin-top:16px}
 #capop .close{position:absolute;top:14px;right:18px;background:none;border:0;font:30px Hand,"Comic Sans MS",cursive;cursor:pointer;padding:4px 8px}
 .fly{width:min(760px,100%);height:auto;margin:0 auto}
+/* contract address */
+.btn.ca{font-size:19px;cursor:pointer;max-width:100%;overflow-wrap:anywhere;text-align:center}
+.btn.ca.white{cursor:pointer}
+.btn.ca b{display:inline-block;margin-left:10px;background:var(--y);border:3px solid var(--k);border-radius:10px;padding:0 8px}
+.addr{overflow-wrap:anywhere}
+.ca span,.addr{font-family:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;font-size:16px}

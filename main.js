@@ -58,5 +58,13 @@ svg('image',{href:'assets/icons/wizard.svg',x:C.x-60,y:C.y-62,width:120,height:1
 const capop=document.getElementById('capop');
 capop.showModal();
 capop.querySelector('.close').addEventListener('click',()=>capop.close());
-capop.querySelector('.btn').addEventListener('click',()=>capop.close());
+capop.querySelector('a.btn').addEventListener('click',()=>capop.close());
 capop.addEventListener('click',e=>{if(e.target===capop)capop.close()});
+
+// copy the CA; if the browser blocks the clipboard, select the text instead
+document.querySelectorAll('.ca').forEach(b=>b.addEventListener('click',async()=>{
+  const tag=b.querySelector('b');
+  try{await navigator.clipboard.writeText(b.dataset.ca);tag.textContent='copied!'}
+  catch{getSelection().selectAllChildren(b.querySelector('span'));tag.textContent='select + copy'}
+  setTimeout(()=>tag.textContent='copy',1800);
+}));
