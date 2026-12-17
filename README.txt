@@ -1,4 +1,4 @@
-$MCM mockup. Static HTML/CSS/JS, no build step, no tracking, no wallet, no data.
+$MCM site. Static HTML/CSS/JS, no build step, no tracking, no wallet, no data.
 
 Deploy to Vercel
   CLI:  cd ~/Desktop/mcm && npx vercel          (preview)
@@ -9,5 +9,3 @@ Deploy to Vercel
 After you have a domain
   In index.html change  content="/og.png"  to  content="https://YOUR-DOMAIN/og.png"
   so the link preview shows up on X and Telegram.
-
-All casters, numbers and the "cast (pretend)" button are fake. Keep the MOCKUP strip while they are there.

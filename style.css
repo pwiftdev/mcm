@@ -6,7 +6,6 @@ html{overflow-x:hidden}
 body{background:#fff;color:var(--k);font:22px/1.35 Hand,"Comic Sans MS",cursive;overflow-x:hidden}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
-.ribbon{background:var(--y);text-align:center;font-size:18px;padding:4px 10px;border-bottom:4px solid var(--k)}
 nav{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1120px;margin:0 auto;padding:14px 22px}
 .brand{display:flex;align-items:center;gap:10px;font-size:34px}
 .brand .logo{width:64px;height:64px}
@@ -39,23 +38,13 @@ h2.lettering{display:flex;justify-content:center;margin-bottom:26px}
 .cards article:nth-child(even){transform:rotate(1.2deg)}
 .cards h3{font-size:32px}
 .cards .ico{height:104px;width:104px;margin:0 auto 4px}
-.cards .num{width:60px;height:60px;margin:0 auto 8px}
 .dead p,.dead h3,.cards .dead .ico,.dead .ico{opacity:.5}
 .cards .stamp{position:absolute;top:30%;left:50%;width:190px;transform:translateX(-50%) rotate(-13deg)}
 .webbox{padding:10px}
-#net{width:100%;height:auto;display:block;min-height:320px}
-.node{cursor:pointer}
-.node:hover circle{fill:var(--y)}
+#net{width:100%;height:auto;display:block}
 .edge{fill:none;stroke:var(--k);stroke-width:3.5;stroke-linecap:round}
 .spark{fill:none;stroke:var(--g);stroke-width:7;stroke-linecap:round;stroke-dasharray:10 190;animation:flow 2.6s linear infinite}
 @keyframes flow{from{stroke-dashoffset:200}to{stroke-dashoffset:0}}
-.pop{position:absolute;right:18px;top:18px;padding:16px 22px;max-width:270px}
-.count{font-size:30px}
-#hall .box{padding:18px 22px;overflow-x:auto}
-table{width:100%;border-collapse:collapse;text-align:left;font-size:25px}
-th,td{padding:10px 8px;border-bottom:3px solid var(--k)}
-tr:last-child td{border:0}
-th{color:#0a8f52}
 .quest{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
 .quest h2.lettering{justify-content:flex-start;margin-bottom:6px}
 .joinimg{display:inline-block;margin-top:10px;width:300px;transition:transform .1s}
@@ -64,18 +53,14 @@ footer{margin-top:70px;border-top:6px solid var(--k);padding:26px 22px 40px;text
 footer p{max-width:760px;margin:0 auto 8px}
 img.in{display:inline-block;width:1.25em;height:1.25em;vertical-align:-.3em;margin-right:6px}
 .marquee img{display:inline-block;width:34px;height:34px;vertical-align:-6px;margin:0 8px}
-.medal{width:46px;height:46px}
 @media(max-width:800px){
   body{font-size:20px}
   .links{display:none}
   .hero,.three,.quest{grid-template-columns:1fr}
   .herowiz{order:-1}
   .big{font-size:28px}
-  .pop{position:sticky;left:0;right:auto;top:auto;margin:10px 0;max-width:260px}
-  #net{min-height:0;width:175%}
-  .webbox{overflow-x:auto}
+  #net{min-height:0}
   th:nth-child(3),td:nth-child(3){display:none}
-  table{font-size:20px}
 }
 @media(prefers-reduced-motion:reduce){.marquee div,.spark{animation:none}}
 /* CA popup */
@@ -88,3 +73,4 @@ img.in{display:inline-block;width:1.25em;height:1.25em;vertical-align:-.3em;marg
 #capop .btn{margin-top:18px}
 #capop .fine{font-size:17px;margin-top:16px}
 #capop .close{position:absolute;top:14px;right:18px;background:none;border:0;font:30px Hand,"Comic Sans MS",cursive;cursor:pointer;padding:4px 8px}
+.fly{width:min(760px,100%);height:auto;margin:0 auto}

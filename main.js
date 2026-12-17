@@ -30,38 +30,29 @@ document.querySelectorAll('.lettering').forEach(letter);
 /* ---- marquee ---- */
 document.querySelector('.marquee div').innerHTML=['CALL IT OUT','MAGIC CALLOUT MONEY','SCANNING IS DEAD','JOIN US','$MCM'].map(t=>t+' <img src="assets/icons/star.svg" alt=""> ').join('').repeat(6);
 
-/* ---- web of casters (made-up people) ---- */
-const net=document.getElementById('net'),pop=document.getElementById('pop'),count=document.getElementById('n');
-const names='merlin frogmage sleepy grandpa toadie noodle wand_guy pickle mage404 bean hexa goblin potato owl sir_calls mosh zapp crumb dusty pip nimbus fizz ramen biscuit'.split(' ');
+/* ---- web of callouters: a picture of how a call spreads, no real or invented people ---- */
+const net=document.getElementById('net');
 const C={x:500,y:320},nodes=[],links=svg('g',{},net),dots=svg('g',{},net);
 function path(a,b){const mx=(a.x+b.x)/2+rnd(34),my=(a.y+b.y)/2+rnd(34);return `M${a.x} ${a.y}Q${mx} ${my} ${b.x} ${b.y}`}
 function blob(x,y,r){let p=[];for(let i=0;i<11;i++){const t=i/11*6.283;p.push(`${x+Math.cos(t)*(r+rnd(3))},${y+Math.sin(t)*(r+rnd(3))}`)}return p.join(' ')}
-function addNode(name,x,y,parent,you){
-  const n={name,x,y,parent};nodes.push(n);
+function addNode(x,y,parent,you){
+  const n={x,y};nodes.push(n);
   const d=path(parent||C,n);svg('path',{d,class:'edge'},links);
   const s=svg('path',{d,class:'spark'},links);s.style.animationDelay=(-Math.abs(rnd(2.6)))+'s';
-  const g=svg('g',{class:'node',tabindex:0,role:'button','aria-label':'@'+name},dots);
+  const g=svg('g',{},dots);
   svg('polygon',{points:blob(x,y,24),fill:you?'#eefa0a':'#fff',stroke:'#000','stroke-width':4.5,'stroke-linejoin':'round'},g);
   // tiny doodle wizard
   svg('path',{d:`M${x-19} ${y-13}L${x+1} ${y-48}L${x+19} ${y-14}Z`,fill:['#54d492','#19c8eb','#fa9a06'][nodes.length%3],stroke:'#000','stroke-width':4,'stroke-linejoin':'round'},g);
   svg('path',{d:`M${x-8} ${y-3}h1M${x+8} ${y-3}h1M${x-8} ${y+9}q8 8 16 0`,stroke:'#000','stroke-width':4.5,'stroke-linecap':'round',fill:'none'},g);
-  const tx=svg('text',{x,y:y+45,'text-anchor':'middle','font-size':18},g);tx.textContent='@'+name;
-  const show=()=>{pop.hidden=false;pop.innerHTML=`<b>@${name}</b><br>called it after ${parent?'@'+parent.name:'the wizard himself'}<br>callout money: $???<br><small>made-up wizard</small>`};
-  g.addEventListener('click',show);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show()}});
-  count.textContent=nodes.length;return n;
+  if(you){const t=svg('text',{x,y:y+52,'text-anchor':'middle','font-size':30},g);t.textContent='you?'}
+  return n;
 }
-const inner=[];for(let i=0;i<7;i++){const t=i/7*6.283-1.4;inner.push(addNode(names[i],C.x+Math.cos(t)*185+rnd(20),C.y+Math.sin(t)*150+rnd(14),null))}
+const inner=[];for(let i=0;i<7;i++){const t=i/7*6.283-1.4;inner.push(addNode(C.x+Math.cos(t)*185+rnd(20),C.y+Math.sin(t)*150+rnd(14),null))}
 for(let i=0;i<14;i++){const t=i/14*6.283-1.55;const x=C.x+Math.cos(t)*405+rnd(24),y=C.y+Math.sin(t)*250+rnd(14);
-  const p=inner.reduce((a,b)=>Math.hypot(a.x-x,a.y-y)<Math.hypot(b.x-x,b.y-y)?a:b);addNode(names[7+i],x,y,p)}
+  const p=inner.reduce((a,b)=>Math.hypot(a.x-x,a.y-y)<Math.hypot(b.x-x,b.y-y)?a:b);addNode(x,y,p,i===7)}
 const hub=svg('g',{},net);
 svg('polygon',{points:blob(C.x,C.y,72),fill:'#fff',stroke:'#fa9a06','stroke-width':11},hub);
 svg('image',{href:'assets/icons/wizard.svg',x:C.x-60,y:C.y-62,width:120,height:120},hub);
-let casts=0;
-document.getElementById('add').addEventListener('click',e=>{
-  if(casts>=10){e.target.textContent='the web is full';return}
-  const i=casts++,p=nodes[7+(i*5)%14],t=Math.atan2(p.y-C.y,p.x-C.x)+(i%2?.3:-.12);
-  addNode('you_'+casts,Math.max(40,Math.min(960,C.x+Math.cos(t)*310)),Math.max(60,Math.min(580,C.y+Math.sin(t)*205)),p,true);
-});
 
 // CA popup: shows on every visit, closes on the X, a click outside, Esc or the follow button
 const capop=document.getElementById('capop');
