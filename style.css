@@ -78,3 +78,13 @@ img.in{display:inline-block;width:1.25em;height:1.25em;vertical-align:-.3em;marg
   table{font-size:20px}
 }
 @media(prefers-reduced-motion:reduce){.marquee div,.spark{animation:none}}
+/* CA popup */
+.xlink{text-decoration:underline wavy var(--g) 3px}
+#capop{margin:auto;border:0;background:none;padding:16px;width:min(500px,100%);max-width:100%;max-height:100%;color:var(--k)}
+#capop::backdrop{background:rgba(0,0,0,.55)}
+#capop .box{padding:30px 28px 24px;text-align:center}
+#capop h2{font-size:42px;line-height:1.1;margin:6px 0 10px}
+#capop .popwiz{width:110px;height:110px;margin:0 auto}
+#capop .btn{margin-top:18px}
+#capop .fine{font-size:17px;margin-top:16px}
+#capop .close{position:absolute;top:14px;right:18px;background:none;border:0;font:30px Hand,"Comic Sans MS",cursive;cursor:pointer;padding:4px 8px}

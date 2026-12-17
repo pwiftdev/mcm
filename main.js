@@ -62,3 +62,10 @@ document.getElementById('add').addEventListener('click',e=>{
   const i=casts++,p=nodes[7+(i*5)%14],t=Math.atan2(p.y-C.y,p.x-C.x)+(i%2?.3:-.12);
   addNode('you_'+casts,Math.max(40,Math.min(960,C.x+Math.cos(t)*310)),Math.max(60,Math.min(580,C.y+Math.sin(t)*205)),p,true);
 });
+
+// CA popup: shows on every visit, closes on the X, a click outside, Esc or the follow button
+const capop=document.getElementById('capop');
+capop.showModal();
+capop.querySelector('.close').addEventListener('click',()=>capop.close());
+capop.querySelector('.btn').addEventListener('click',()=>capop.close());
+capop.addEventListener('click',e=>{if(e.target===capop)capop.close()});
